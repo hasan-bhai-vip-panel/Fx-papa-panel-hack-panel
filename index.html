@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> FX TRADER VIP PREDICTOR </title>
+    <style>
+        :root {
+            --primary: #667eea;
+            --accent: #ff0080;
+            --success: #00ff88;
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        /* গেম সিলেকশন কার্ড */
+        .game-selection-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-selection-card {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .game-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 15px; background: linear-gradient(45deg, #8b5cf6, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .select-label { display: block; margin-bottom: 8px; font-size: 0.85rem; color: #94a3b8; text-align: left; }
+        
+        .custom-select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #8b5cf6;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .game-option {
+            background: linear-gradient(45deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .game-option:hover { transform: translateY(-2px); background: rgba(139, 92, 246, 0.4); }
+
+        /* ড্র্যাগেবল প্রেডিকশন ওভারলে */
+        .prediction-overlay {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 260px;
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 15px;
+            border: 2px solid #0088ff;
+            box-shadow: 0 0 25px rgba(0, 136, 255, 0.5);
+            z-index: 10000;
+            display: none;
+            padding: 12px;
+            cursor: move; /* সরানোর আইকন */
+            user-select: none;
+        }
+
+        .period-section { display: flex; justify-content: space-between; font-family: monospace; font-size: 0.75rem; color: #00FF00; }
+        .period-val { font-weight: bold; color: #fff; }
+
+        .prediction-res { font-size: 2.2rem; font-weight: 900; color: #FFD700; text-align: center; margin: 15px 0; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); }
+        .timer-display { font-size: 1.1rem; color: #ff3b3b; text-align: center; font-weight: bold; font-family: monospace; }
+        
+        .deev-btn {
+            width: 100%;
+            margin-top: 15px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        #gameFrame { display: none; width: 100%; height: 100vh; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="game-selection-page" id="selectionPage">
+        <div class="game-selection-card">
+            <h1 class="game-title"> FX TRADER VIP </h1>
+            
+            <label class="select-label">SELECT SERVER / SITE:</label>
+            <select class="custom-select" id="siteUrl">
+                <option value="https://dkwin15.com">DKWIN15.COM</option>
+                <option value="https://hgzy40.com">HGZY40.COM</option>
+                <option value="https://amarclub18.com">AMARCLUB18.COM</option>
+                <option value="https://tigro333.com">TIGRO333.COM</option>
+                <option value="https://tkclub2.com">TKCLUB2.COM</option>
+            </select>
+
+            <div class="game-options">
+                <div class="game-option" onclick="launchGame('30S')">
+                    <span style="font-weight:bold; color:#a5b4fc;">🎰 30S GAME MODE</span>
+                </div>
+                <div class="game-option" onclick="launchGame('1M')">
+                    <span style="font-weight:bold; color:#a5b4fc;">💰 1M GAME MODE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <iframe src="" id="gameFrame"></iframe>
+
+    <div class="prediction-overlay" id="overlay">
+        <div class="period-section">
+            <span>PERIOD:</span>
+            <span class="period-val" id="periodDisplay">---</span>
+        </div>
+        <div style="text-align:center; font-size:0.65rem; color:#FFA500; margin-top:5px; font-weight:bold;">HASAN VIP HACK </div>
+        
+        <div class="prediction-res" id="resText">ANALYZING</div>
+        <div class="timer-display" id="timerText">00:00</div>
+        
+        <button class="deev-btn">DEEV ANALYSIS...</button>
+    </div>
+
+    <script>
+        let currentGameMode = "";
+
+        // ১. গেম লঞ্চ করার ফাংশন
+        function launchGame(mode) {
+            currentGameMode = mode;
+            const selectedUrl = document.getElementById('siteUrl').value;
+            
+            document.getElementById('selectionPage').style.display = 'none';
+            document.getElementById('gameFrame').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('gameFrame').src = selectedUrl;
+
+            initSystem();
+        }
+
+        // ২. পিরিয়ড জেনারেটর লজিক
+        function generatePeriod() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const istTime = new Date(utc + (5.5 * 3600000));
+            
+            const startSec = (5 * 3600 + 30 * 60);
+            const currentSec = (istTime.getHours() * 3600 + istTime.getMinutes() * 60 + istTime.getSeconds());
+            let elapsed = currentSec - startSec;
+            if (elapsed < 0) elapsed = 0;
+
+            const interval = currentGameMode === '30S' ? 30 : 60;
+            const totalPeriods = Math.floor(elapsed / interval) + 1;
+            
+            // লাস্ট ৩ বা ৪ ডিজিট দেখানোর জন্য
+            return "100005" + String(totalPeriods).padStart(4, '0').slice(-4);
+        }
+
+        // ৩. সিস্টেম ইনিশিয়ালাইজেশন
+        function initSystem() {
+            setInterval(() => {
+                const now = new Date();
+                const seconds = now.getSeconds();
+                const interval = currentGameMode === '30S' ? 30 : 60;
+                const remaining = interval - (seconds % interval);
+                
+                document.getElementById('timerText').innerText = `00:${String(remaining).padStart(2, '0')}`;
+                document.getElementById('periodDisplay').innerText = generatePeriod();
+
+                if (remaining === interval || document.getElementById('resText').innerText === "ANALYZING") {
+                    const signals = ["BIG", "SMALL"];
+                    document.getElementById('resText').innerText = signals[Math.floor(Math.random() * 2)];
+                }
+            }, 1000);
+        }
+
+        // ৪. ড্র্যাগেবল (নড়াচড়া করার) লজিক
+        const overlay = document.getElementById('overlay');
+        let isDragging = false;
+        let offset = [0,0];
+
+        overlay.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            offset = [overlay.offsetLeft - e.clientX, overlay.offsetTop - e.clientY];
+        }, true);
+
+        document.addEventListener('mouseup', () => { isDragging = false; }, true);
+
+        document.addEventListener('mousemove', (event) => {
+            event.preventDefault();
+            if (isDragging) {
+                overlay.style.left = (event.clientX + offset[0]) + 'px';
+                overlay.style.top  = (event.clientY + offset[1]) + 'px';
+                overlay.style.right = 'auto'; // রাইট ফিক্সড রিমুভ
+            }
+        }, true);
+
+        // টাচ স্ক্রিনের জন্য ড্র্যাগ লজিক (মোবাইল)
+        overlay.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            const touch = e.touches[0];
+            offset = [overlay.offsetLeft - touch.clientX, overlay.offsetTop - touch.clientY];
+        }, true);
+
+        document.addEventListener('touchend', () => { isDragging = false; }, true);
+
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging) {
+                const touch = e.touches[0];
+                overlay.style.left = (touch.clientX + offset[0]) + 'px';
+                overlay.style.top  = (touch.clientY + offset[1]) + 'px';
+                overlay.style.right = 'auto';
+            }
+        }, true);
+    </script>
+</body>
+</html>
